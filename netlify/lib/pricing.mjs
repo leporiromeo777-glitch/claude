@@ -2,8 +2,8 @@
 // (e nelle altre 5 pagine che ne contengono una copia).
 // Il prezzo addebitato al cliente viene sempre ricalcolato qui, mai preso dal browser.
 export const RATES = {
-  business: { base: 70, km: 3.4, hour: 110 },
-  minivan: { base: 95, km: 4.2, hour: 130 },
+  business: { base: 70, km: 3.3, hour: 110 },
+  minivan: { base: 95, km: 3.8, hour: 130 },
   first: { base: 110, km: 4.6, hour: 150 },
   // sprinter: solo su richiesta (WhatsApp/email), non prenotabile online
 };
