@@ -1,0 +1,11 @@
+# Vecchi indirizzi italiani -> nuove pagine inglesi (i parametri, es. gclid, passano da soli)
+/servizi         /transfers/      301
+/servizi.html    /transfers/      301
+/daytrip         /tours/zurich/   301
+/daytrip.html    /tours/zurich/   301
+/chi-siamo       /about           301
+/chi-siamo.html  /about           301
+/contatti        /contact         301
+/contatti.html   /contact         301
+/termini         /terms           301
+/termini.html    /terms           301

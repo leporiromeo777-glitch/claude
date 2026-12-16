@@ -249,7 +249,7 @@ body{font-family:'Figtree',sans-serif;background:var(--soft);color:var(--ink);pa
   <section class="pane" id="pane-daytrip">
     <div class="card">
       <h2>Prezzi destinazioni Day trip</h2>
-      <p class="hint">Prezzo per gita di un giorno da Zurigo. Prezzo vuoto = nessun prezzo sulla card. Lo sconto mostra il prezzo pieno barrato e quello scontato in rosso.</p>
+      <p class="hint">Prezzo per gita di un giorno da Zurigo, per veicolo: 1–3 persone e 4–7 persone. Prezzo 4–7 vuoto = &laquo;On request&raquo; sul sito e preventivo via WhatsApp per i gruppi. Lo sconto mostra il prezzo pieno barrato e quello scontato in rosso.</p>
       <div id="dt-list"></div>
     </div>
   </section>
@@ -550,7 +550,8 @@ body{font-family:'Figtree',sans-serif;background:var(--soft);color:var(--ink);pa
       row.className = 'dt-row';
       row.innerHTML =
         '<div class="nm">' + d.to + '</div>' +
-        '<div><label>Prezzo CHF</label><input type="number" min="0" step="10" data-f="price" data-d="' + idx + '" value="' + (d.price || '') + '"></div>' +
+        '<div><label>1–3 persone CHF</label><input type="number" min="0" step="10" data-f="price" data-d="' + idx + '" value="' + (d.price || '') + '"></div>' +
+        '<div><label>4–7 persone CHF</label><input type="number" min="0" step="10" data-f="price47" data-d="' + idx + '" value="' + (d.price47 || '') + '" placeholder="su richiesta"></div>' +
         '<div><label>Sconto %</label><input type="number" min="0" max="90" step="5" data-f="discount" data-d="' + idx + '" value="' + (d.discount || 0) + '"></div>' +
         '<div class="preview" id="prev-d-' + idx + '">' + previewHtml(d.price, d.discount) + '</div>';
       box.appendChild(row);

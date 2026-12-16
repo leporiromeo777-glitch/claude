@@ -855,3 +855,185 @@ footer{background:#0b0d11;border-top:1px solid rgba(255,255,255,.08);padding:64p
 .dt-price s{display:block;color:rgba(255,255,255,.78);font-size:.85rem}
 .dt-price b{display:block;font-size:1.05rem;color:#fff}
 .dt-price b.off{color:#ff6b5e}
+
+/* ==========================================================================
+   Struttura 2026-12: servizi in home, tour per città, tratte, tariffe orarie
+   ========================================================================== */
+/* header: bottone Prenota (desktop; su mobile è dentro il menu) */
+.nav-book{padding:10px 20px;font-size:.9rem;background:var(--gold-2);color:var(--ink)}
+.nav-book:hover{background:#e2e2e2;color:var(--ink);transform:none;box-shadow:none}
+@media(min-width:961px) and (max-width:1280px){.nav-right .socials{display:none}.menu a{padding:9px 11px}}
+@media(min-width:961px){.foot{grid-template-columns:1.5fr 1fr 1fr 1.1fr}}
+.foot .f-links{margin-top:22px}
+
+/* home: titolo H1 sopra il modulo di prenotazione */
+.hero-book .qb-top .qb-h1{font-size:clamp(1.55rem,3vw,1.95rem);font-weight:700;color:#fff;letter-spacing:-.015em;line-height:1.2;text-align:center}
+.qb-h1 small{display:block;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:8px}
+
+/* home: tre servizi */
+.svc3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-xs);color:var(--body);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#d9d6cf}
+.svc-img{position:relative;display:block;height:210px;overflow:hidden;background:var(--soft-2)}
+.svc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.svc:hover .svc-img img{transform:scale(1.05)}
+.svc-ic{position:absolute;left:16px;bottom:16px;width:46px;height:46px;border-radius:13px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.svc-ic svg{width:23px;height:23px}
+.svc-body{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
+.svc-t{font-size:1.32rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
+.svc-p{display:block;margin-top:8px;font-size:.96rem;line-height:1.6}
+.svc-list{list-style:none;margin:16px 0 22px;padding:0;display:grid;gap:8px}
+.svc-list li{position:relative;padding-left:24px;font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.svc-list li::before{content:"✓";position:absolute;left:2px;top:0;font-weight:800;color:var(--ok)}
+.svc-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.96rem;color:var(--ink)}
+.svc-go svg{width:17px;height:17px;transition:transform .2s ease}
+.svc:hover .svc-go svg{transform:translateX(4px)}
+.center-link{text-align:center;margin-top:38px}
+
+/* breadcrumb (su fondo scuro) */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:24px}
+.crumbs a{color:rgba(255,255,255,.72);transition:.18s}
+.crumbs a:hover{color:#fff}
+.crumbs i{font-style:normal;opacity:.6}
+.crumbs span{color:#fff}
+.lp-hero .crumbs,.phead .crumbs{justify-content:center}
+.lp-hero:has(.crumbs){padding-top:46px}
+.phead:has(.crumbs){padding-top:46px}
+.phead-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.phead .btn-gold{background:var(--gold-2);color:var(--ink)}
+.phead .btn-gold:hover{background:#e2e2e2;color:var(--ink)}
+
+/* pagina tour: testata */
+.tour-hero{position:relative;background:linear-gradient(180deg,#0b0d11,#14181f);padding:46px 0 60px}
+.tour-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.tour-hero .eyebrow{background:rgba(255,255,255,.14);color:#fff;margin-bottom:0}
+.tour-hero h1{color:#fff;font-size:clamp(2rem,4.4vw,3rem);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin-top:16px}
+.tour-hero h1 span{color:var(--gold-2)}
+.tour-hero .lp-sub{margin:18px 0 0;max-width:560px}
+.tour-facts,.route-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.route-facts{justify-content:center;margin-top:30px}
+.tour-facts span,.route-facts span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#e4e7ec;border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:500;line-height:1.3}
+.tour-facts svg,.route-facts svg{width:16px;height:16px;flex:none}
+.tour-facts b,.route-facts b{color:#fff}
+.tour-photos{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+.tour-photos img{width:100%;height:340px;object-fit:cover;border-radius:var(--radius);display:block}
+
+/* pagina tour: itinerario + box prezzi */
+.tour-main{padding:64px 0 84px}
+.tour-cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:56px;align-items:start}
+.tour-body h2{font-size:1.6rem;font-weight:800;margin-bottom:24px}
+.tour-itin{list-style:none;margin:0;padding:0}
+.tour-itin .it-node{position:relative;padding:0 0 26px 34px}
+.tour-itin .it-node::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px #ebe9e4}
+.tour-itin .it-node::after{content:"";position:absolute;left:9px;top:25px;bottom:2px;width:2px;background:rgba(14,14,14,.12)}
+.tour-itin .it-node:last-child{padding-bottom:0}
+.tour-itin .it-node:last-child::after{display:none}
+.tour-itin .it-end::before{background:#fff;border:3px solid var(--ink)}
+.tour-itin .it-node>b{display:block;color:var(--ink);font-size:1.06rem;line-height:1.4}
+.tour-itin .it-node>span{display:block;font-size:.92rem;color:var(--body)}
+.tour-itin .dt-stops{margin-top:10px}
+.tour-itin .dt-stops li,.city-ideas li{color:var(--ink);background:#f0eee8;border-color:rgba(14,14,14,.12);font-weight:600}
+.tour-tip{margin-top:32px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:12px;padding:16px 20px;color:var(--ink-soft);line-height:1.6}
+.tour-tip b{display:block;color:var(--ink);margin-bottom:4px}
+.tour-inc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.tour-inc h3{font-size:1.05rem;margin-bottom:12px}
+ul.inc,ul.exc{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.inc li,ul.exc li{display:flex;gap:10px;align-items:flex-start;font-size:.94rem;line-height:1.5;color:var(--ink-soft)}
+ul.inc svg,ul.exc svg{width:17px;height:17px;flex:0 0 17px;margin-top:3px}
+ul.inc svg{color:var(--ok)}
+ul.exc svg{color:#b3ad9f}
+.tour-side{position:sticky;top:96px}
+.tp-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.tp-card h2{font-size:1.15rem;margin-bottom:14px}
+.tp-box{display:grid;gap:12px}
+.tp-box .tour-price{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.tp-cat{display:flex;align-items:center;gap:10px}
+.tp-cat svg{width:22px;height:22px;color:var(--ink);flex:none}
+.tp-cat b{display:block;color:var(--ink);font-size:.96rem;line-height:1.2}
+.tp-cat small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+.tp-box .tp-val{font-size:1.28rem;font-weight:800;color:var(--ink);text-align:right;white-space:nowrap;line-height:1.2}
+.tp-box .tp-val s{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
+.tp-box .tp-req .tp-val{font-size:.92rem;color:var(--body);font-weight:700}
+.tp-box .tour-price .btn{grid-column:1/-1;width:100%;justify-content:center}
+.tp-note{font-size:.78rem;color:var(--muted);text-align:center;line-height:1.5}
+.tp-card .lp-wa{display:flex;width:100%;justify-content:center;margin-top:14px;font-size:.92rem}
+/* prezzo sulle card tour */
+.tc-price{text-align:right;color:#fff;line-height:1.2;flex:none}
+.tc-price small{display:block;font-size:.7rem;color:rgba(255,255,255,.6)}
+.tc-price .tp-val{font-weight:800;font-size:1.02rem}
+.tc-price .tp-val s{font-weight:500;font-size:.78rem;opacity:.7;margin-right:4px}
+
+/* hub tour: scelta città */
+.city-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.city-card{display:flex;align-items:flex-end;min-height:150px;border-radius:var(--radius);padding:22px;background:#fff;border:1px solid var(--line);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.city-card:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:var(--shadow)}
+.cc-body{display:block;width:100%}
+.cc-body small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cc-body b{display:block;font-size:1.6rem;font-weight:800;color:var(--ink);margin-top:2px;line-height:1.2}
+.cc-body em{display:flex;align-items:center;gap:6px;font-style:normal;font-weight:600;font-size:.9rem;color:var(--ink-soft);margin-top:8px}
+.cc-body em svg{width:16px;height:16px;transition:transform .2s ease}
+.city-card:hover em svg{transform:translateX(4px)}
+.cc-main{background:var(--ink);border-color:var(--ink)}
+.cc-main .cc-body b,.cc-main .cc-body em{color:#fff}
+.cc-main .cc-body small{color:rgba(255,255,255,.55)}
+/* barra città + pagine "su misura" */
+.city-switch{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:72px;z-index:50}
+.city-switch .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.city-switch .wrap::-webkit-scrollbar{display:none}
+.city-switch span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);white-space:nowrap}
+.city-switch nav{display:flex;gap:6px}
+.city-switch a{padding:7px 14px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--ink-soft);border:1px solid var(--line);white-space:nowrap;transition:.18s}
+.city-switch a:hover{border-color:var(--ink)}
+.city-switch a.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.city-custom{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.city-custom.no-img{grid-template-columns:1fr;max-width:720px;margin:0 auto;text-align:center}
+.city-custom h2{font-size:clamp(1.8rem,3.6vw,2.4rem);font-weight:800}
+.city-custom p{margin-top:14px;font-size:1.04rem}
+.city-custom h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:26px}
+.city-custom img{width:100%;height:400px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);display:block}
+.city-ideas{margin-top:12px}
+.city-custom.no-img .city-ideas{justify-content:center}
+.city-custom .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.city-custom.no-img .btns{justify-content:center}
+
+/* pagine tratta */
+.route-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:start}
+.route-cols h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;margin-bottom:18px}
+.route-cols p+p{margin-top:14px}
+.route-side{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding-bottom:22px}
+.route-side img{width:100%;height:230px;object-fit:cover;display:block;margin-bottom:20px}
+.route-side h3,.route-side ul{margin-left:22px;margin-right:22px}
+.route-side h3{font-size:1.05rem;margin-bottom:12px}
+
+/* hourly hire: tariffe per veicolo */
+.hr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hr-veh .veh-b{display:flex;flex-direction:column}
+.hr-pax{font-size:.9rem;color:var(--body);margin-bottom:12px}
+.hr-rate{border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
+.hr-val{font-size:1.3rem;font-weight:800;color:var(--ink)}
+.hr-veh .btn{width:100%;justify-content:center;margin-top:auto}
+
+@media(max-width:960px){
+  .svc3{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .tour-hero-grid,.route-cols,.city-custom{grid-template-columns:1fr;gap:34px}
+  .tour-cols{grid-template-columns:1fr;gap:40px}
+  .tour-side{position:static;order:-1}
+  .tour-photos img{height:240px}
+  .city-grid{grid-template-columns:repeat(2,1fr)}
+  .city-custom img{height:260px;order:-1}
+  .hr-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+}
+@media(max-width:560px){
+  .svc-img{height:180px}
+  .tour-hero{padding:30px 0 44px}
+  .tour-photos{grid-template-columns:1fr}
+  .tour-photos img:nth-child(2){display:none}
+  .tour-inc{grid-template-columns:1fr}
+  .city-grid{gap:10px}
+  .city-card{min-height:112px;padding:16px}
+  .cc-body b{font-size:1.25rem}
+  .lp-hero:has(.crumbs),.phead:has(.crumbs){padding-top:30px}
+  .qb-h1 small{font-size:.7rem;letter-spacing:.07em}
+  .cc-body em{display:block;font-size:.82rem;line-height:1.4}
+  .cc-body em svg{display:inline-block;vertical-align:-3px;margin-left:2px}
+}

@@ -142,7 +142,7 @@
     var qbMode = 'transfer';
     document.querySelectorAll('.qb-seg button').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (b.dataset.type === 'giornaliera') { location.href = 'daytrip.html'; return; }
+        if (b.dataset.type === 'giornaliera') { location.href = '/tours/'; return; }
         document.querySelectorAll('.qb-seg button').forEach(function (x) { x.classList.remove('sel'); });
         b.classList.add('sel');
         qbMode = b.dataset.type;
@@ -155,6 +155,11 @@
         updateRtFields();
       });
     });
+    /* /?type=ore apre direttamente la scheda "By the hour" (link dalla pagina Hourly Hire) */
+    if (new URLSearchParams(location.search).get('type') === 'ore') {
+      var qbOre = document.querySelector('.qb-seg button[data-type="ore"]');
+      if (qbOre) qbOre.click();
+    }
     var qd = document.getElementById('qb-date');
     if (qd) qd.min = new Date().toISOString().split('T')[0];
     /* sezione ritorno: compare solo con "Andata e ritorno" spuntato */
@@ -205,7 +210,7 @@
         if (v('qb-rdate')) p.set('rdate', v('qb-rdate'));
         if (v('qb-rtime')) p.set('rtime', v('qb-rtime'));
       }
-      location.href = 'prenota.html?' + p.toString();
+      location.href = '/prenota?' + p.toString();
     });
   }
 
@@ -313,7 +318,7 @@
       var dtPick = document.getElementById('dt-pickup');
       if (dtPick && dtPick.value.trim()) from += ' – ' + dtPick.value.trim();
       document.querySelectorAll('.dt-card').forEach(function (a) {
-        var u = 'prenota.html?mode=giornaliera&from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(a.dataset.to);
+        var u = '/prenota?mode=giornaliera&from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(a.dataset.to);
         if (dtSel) u += '&date=' + dtIso(dtSel);
         u += '&time=' + encodeURIComponent(timeSel.value);
         u += '&pax=' + (dtCounts.ad + dtCounts.ch);
@@ -347,7 +352,9 @@
   (function () {
     var fleetGroups = document.querySelectorAll('.fleet-flex');
     var dtCards = document.querySelectorAll('.dt-card');
-    if (!fleetGroups.length && !dtCards.length) return;
+    var tourPrices = document.querySelectorAll('.tour-price');
+    var hourRates = document.querySelectorAll('.hr-rate');
+    if (!fleetGroups.length && !dtCards.length && !tourPrices.length && !hourRates.length) return;
     var cfg = null;
     function ct(s) { return (window.SwissI18n && window.SwissI18n.t) ? window.SwissI18n.t(s) : s; }
     function chf(n) { return 'CHF ' + Math.round(n); }
@@ -378,7 +385,7 @@
         if (cats[i]) cats[i].style.display = vehs.length ? '' : 'none';
         grp.style.display = vehs.length ? '' : 'none';
         grp.innerHTML = vehs.map(function (v) {
-          return '<div class="veh reveal in"><div class="veh-img"><img src="' + v.img + '" alt="' + v.alt + '"></div>' +
+          return '<div class="veh reveal in"><div class="veh-img"><img src="' + (/^(\/|https?:)/.test(v.img) ? v.img : '/' + v.img) + '" alt="' + v.alt + '"></div>' +
             '<div class="veh-b"><span class="veh-cat' + (v.cat === 'first' ? ' first' : '') + '">' + ct(CAT_LBL[v.cat] || 'Standard') + '</span>' +
             '<h3 translate="no">' + ct(v.name) + '</h3><p class="veh-or" translate="no">' + (v.model ? v.model + ' ' : '') + '<span translate="yes">' + ct('o simili') + '</span></p>' +
             '<div class="veh-meta"><span>' + SVG_PAX + metaT(v.pax) + '</span><span>' + SVG_BAG + metaT(v.bags) + '</span></div>' +
@@ -386,11 +393,45 @@
         }).join('');
       });
     }
+    /* tour: data-to = nome della gita in site-config (es. "Lucerna"), data-from = città di partenza */
+    function findTrip(to, from) {
+      var d = null;
+      (cfg.daytrips || []).forEach(function (x) {
+        if (x.to === to && (!x.from || !from || x.from === from)) d = x;
+      });
+      return d;
+    }
+    /* prezzi dei tour per categoria: "small" = 1–3 persone (price), "large" = 4–7 persone (price47) */
+    function renderTourPrices() {
+      if (!cfg || !tourPrices.length) return;
+      tourPrices.forEach(function (el) {
+        var d = findTrip(el.dataset.to, el.dataset.from);
+        var base = d ? (el.dataset.cat === 'large' ? d.price47 : d.price) : null;
+        var disc = d && d.discount > 0 ? d.discount : 0;
+        var out = el.querySelector('.tp-val'), btn = el.querySelector('.tp-btn');
+        if (!out) return;
+        if (btn) btn.textContent = base ? 'Book & pay' : 'Request a quote';
+        if (!base) { out.innerHTML = 'On request'; el.classList.add('tp-req'); return; }
+        el.classList.remove('tp-req');
+        var fin = disc ? Math.round(base * (1 - disc / 100)) : base;
+        out.innerHTML = (disc ? '<s>' + chf(base) + '</s> ' : '') + chf(fin);
+      });
+    }
+    /* tariffe orarie per veicolo (pagina Hourly Hire) */
+    function renderHourRates() {
+      var P = cfg && cfg.pricing;
+      if (!P || !P.vehicles || !hourRates.length) return;
+      hourRates.forEach(function (el) {
+        var r = P.vehicles[el.dataset.veh];
+        var out = el.querySelector('.hr-val');
+        if (!out) return;
+        out.textContent = (r && r.hour > 0) ? chf(r.hour) + ' / hour' : 'On request';
+      });
+    }
     function renderDtPrices() {
       if (!cfg || !cfg.daytrips || !dtCards.length) return;
       dtCards.forEach(function (a) {
-        var d = null;
-        cfg.daytrips.forEach(function (x) { if (x.to === a.dataset.to) d = x; });
+        var d = findTrip(a.dataset.to, a.dataset.from);
         var old = a.querySelector('.dt-price'); if (old) old.remove();
         if (!d || !d.price) return;
         var info = a.querySelector('.dt-info'); if (!info) return;
@@ -399,9 +440,9 @@
         if (tmp.firstChild) info.appendChild(tmp.firstChild);
       });
     }
-    fetch('site-config.json?t=' + Date.now())
+    fetch('/site-config.json?t=' + Date.now())
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (!j) return; cfg = j; renderFleet(); renderDtPrices(); })
+      .then(function (j) { if (!j) return; cfg = j; renderFleet(); renderDtPrices(); renderTourPrices(); renderHourRates(); })
       .catch(function () {});
     document.addEventListener('swissncc:langchange', function () { renderFleet(); renderDtPrices(); });
   })();
@@ -530,6 +571,11 @@
     refreshVehAvail();
     sync();
   }
+  /* passeggeri scritti a mano al passo 1: aggiornano i contatori (il prezzo dei tour dipende dal numero) */
+  if (q('f-pax')) q('f-pax').addEventListener('change', function () {
+    var n = Math.max(1, Math.min(16, parseInt(this.value, 10) || 1));
+    PC.ch = Math.min(PC.ch, n - 1); PC.ad = n - PC.ch; pcSync();
+  });
   var pcWrap = document.getElementById('pk-counters');
   if (pcWrap) {
     pcWrap.addEventListener('click', function (e) {
@@ -595,7 +641,7 @@
 
   /* --- Prezzo fisso: tariffe da site-config.pricing + distanza reale (Photon + OSRM) --- */
   var CFG = null, kmCache = {}, curPrice = null, lastKm = null;
-  var CFGP = fetch('site-config.json?t=' + Date.now())
+  var CFGP = fetch('/site-config.json?t=' + Date.now())
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { CFG = j; return j; })
     .catch(function () { return null; });
@@ -637,6 +683,13 @@
   function round5(n) { return Math.max(5, Math.round(n / 5) * 5); }
 
   /* Promise<int|null>: prezzo in CHF, null = non calcolabile (si resta sul preventivo WhatsApp) */
+  /* nomi inglesi delle mete/città -> chiavi usate in site-config (gestite dal pannello admin) */
+  var TRIP_ALIAS = {
+    'Zurich': 'Zurigo', 'Lucerne': 'Lucerna', 'Mount Pilatus': 'Monte Pilatus', 'Mount Rigi': 'Monte Rigi',
+    'Mount Titlis': 'Monte Titlis', 'Bern': 'Berna', 'Basel': 'Basilea', 'Rhine Falls': 'Cascate del Reno',
+    'Interlaken & Grindelwald': 'Grindelwald', 'Vaduz (Liechtenstein)': 'Vaduz', 'Milan': 'Milano'
+  };
+  function tripKey(v) { v = (v || '').trim(); return TRIP_ALIAS[v] || v; }
   function computePrice() {
     return CFGP.then(computePriceNow);
   }
@@ -651,10 +704,15 @@
       return Promise.resolve(round5(Math.max(rates.min || 0, h * rates.hour)));
     }
     if (state.mode === 'giornaliera') {
-      var toV = q('f-to').value.trim(), dt = null;
-      ((CFG && CFG.daytrips) || []).forEach(function (d) { if (d.to === toV) dt = d; });
-      if (dt && dt.price) {
-        var pz = dt.discount > 0 ? dt.price * (1 - dt.discount / 100) : dt.price;
+      var toV = tripKey(q('f-to').value), fromV = tripKey(q('f-from').value.split(' – ')[0]), dt = null;
+      ((CFG && CFG.daytrips) || []).forEach(function (d) {
+        if (d.to === toV && (!d.from || d.from === fromV)) dt = d;
+      });
+      /* due categorie: 1–3 persone = price, 4–7 persone = price47; oltre 7 o prezzo mancante: su richiesta */
+      var people = PC.ad + PC.ch;
+      var base = !dt ? null : (people > 7 ? null : (people >= 4 ? dt.price47 : dt.price));
+      if (base) {
+        var pz = dt.discount > 0 ? base * (1 - dt.discount / 100) : base;
         return Promise.resolve(round5(pz));
       }
       return Promise.resolve(null);
@@ -871,6 +929,8 @@
   /* ri-traduci i testi dinamici quando cambia la lingua */
   document.addEventListener('swissncc:langchange', function () { sync(); if (step === TOTAL) showPrice(); });
 
+  /* link senza data/ora (pagine tour, tratte, landing): si parte dal passo 1 per chiederle */
+  if (!q('f-date').value || !q('f-time').value) step = 1;
   sync();
   show(step);
 })();

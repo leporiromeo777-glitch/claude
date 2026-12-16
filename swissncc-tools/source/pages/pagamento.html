@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.className+=' i18n-pending'</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0e0e0e">
+<title>Pagamento — Swiss NCC</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=64">
+<style>
+.pay-wrap{max-width:640px;margin:0 auto;padding:40px 20px 60px}
+.pay-head{text-align:center;margin-bottom:8px}
+.pay-head .eyebrow{color:var(--gold)}
+.pay-head h1{font-size:clamp(1.7rem,4vw,2.3rem);margin:10px 0}
+.pay-head p{color:var(--muted);max-width:460px;margin:0 auto}
+.pay-box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);padding:22px;margin-top:22px}
+.pay-box h2{font-size:1.1rem;display:flex;align-items:center;gap:10px}
+.pay-box h2 .em{font-size:1.3rem}
+.pay-box .sub{color:var(--muted);font-size:.9rem;margin:4px 0 16px}
+.pay-amount{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pay-amount .cur{font-weight:800;font-size:1.2rem;color:var(--ink)}
+.pay-amount input{flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:inherit;font-size:1.4rem;font-weight:700;background:#fff}
+.pay-ref{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:.95rem;margin-bottom:14px;background:#fff}
+.btn-pay{width:100%;border:0;border-radius:999px;padding:16px;font-family:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-pay:disabled{opacity:.55;cursor:default}
+.pay-wallets{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;color:var(--muted);font-size:.82rem;flex-wrap:wrap}
+.pay-wallets svg{height:22px;width:auto;vertical-align:middle}
+.pay-err{color:#d0342c;font-size:.88rem;font-weight:600;margin-top:10px;text-align:center;display:none}
+.pay-note{font-size:.8rem;color:var(--muted);margin-top:14px;display:flex;align-items:center;gap:8px;justify-content:center}
+.pay-note svg{width:16px;height:16px;flex:0 0 auto}
+/* fattura */
+.inv-seg{display:flex;gap:8px;margin-bottom:14px}
+.inv-seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--ink-soft);cursor:pointer}
+.inv-seg button.sel{background:#141414;color:#fff;border-color:#141414}
+.inv-fields{display:grid;gap:10px}
+.inv-fields input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:inherit;font-size:.95rem;background:#fff}
+.inv-fields .only-az{display:none}
+.inv-fields.az .only-az{display:block}
+.btn-out{width:100%;border:1px solid var(--line);background:#fff;border-radius:999px;padding:14px;font-family:inherit;font-weight:700;font-size:.98rem;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.cash-box{text-align:center}
+.cash-box p{color:var(--ink-soft);margin-bottom:16px}
+.btn-wa{background:#25D366;color:#fff;border:0}
+.pay-success{display:none;background:#eaf7ee;border:1px solid #b7e2c4;color:#1d7a3d;border-radius:14px;padding:18px;text-align:center;font-weight:600;margin-top:22px}
+.pay-success.show{display:block}
+/* coordinate bonifico */
+.iban-box{background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:.92rem}
+.iban-box .ib-title{font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.iban-box .ib-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;flex-wrap:wrap}
+.iban-box .ib-row span{color:var(--muted)}
+.iban-box .ib-row b{text-align:right;overflow-wrap:anywhere}
+.ib-copy{margin-top:10px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+</style>
+<!-- Google tag (gtag.js) - Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17928156143"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','AW-17928156143');
+/* conversione Google Ads: click su WhatsApp o telefono */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href*="wa.me"],a[href*="api.whatsapp.com"]');if(!a)return;gtag('event','conversion',{'send_to':'AW-17928156143/ZBD7CP3Xwe4cEO_n5-RC'});},true);
+</script>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a aria-label='Swiss NCC' class='logo' href='/'><img src="logo.webp?v=5" alt="Swiss NCC"></a>
+<ul class="menu" id="menu">
+<li><a href='/'>Home</a></li>
+<li><a href='/servizi'>Services</a></li>
+<li><a href='/#flotta'>Fleet</a></li>
+<li><a href='/chi-siamo'>About us</a></li>
+<li><a href='/team'>Team</a></li>
+<li><a href='/contatti'>Contact</a></li>
+<li class="menu-cta"><a href='/#qbform'>Book</a></li></ul>
+<div class="nav-right">
+<button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div>
+</div>
+</header>
+
+<main class="pay-wrap">
+<div class="pay-head">
+<span class="eyebrow">Secure payment</span>
+<h1>Pay for your ride</h1>
+<p>Choose how you prefer to pay. The amount is the one agreed with Swiss NCC.</p>
+</div>
+
+<div class="pay-success" id="pay-success">Payment successful! Your ride is confirmed: you'll receive the invoice by email right away. Thank you for choosing Swiss NCC.</div>
+
+<!-- CARTA / APPLE / GOOGLE PAY -->
+<div class="pay-box">
+<h2><span class="em">💳</span>Card, Apple Pay or Google Pay</h2>
+<p class="sub">Secure instant payment: the amount is charged right away and you receive the invoice by email.</p>
+<div class="pay-amount">
+<span class="cur">CHF</span>
+<input type="number" id="pay-amount" min="5" step="5" inputmode="decimal" placeholder="Amount">
+</div>
+<input type="text" id="pay-ref" class="pay-ref" placeholder="Name or reference (e.g. Zurich–Lugano ride)">
+<button class="btn-pay" id="btn-card">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+Pay securely now
+</button>
+<div class="pay-wallets">
+<span>We accept</span>
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 4a5 5 0 00-3.9 1.9A5 5 0 0016 12a5 5 0 001-8zm-2.2 15c1.2 0 2-.8 3-0.8s1.6.7 2.6.6c-1 1.5-1.5 2.2-2.4 3-.8.7-1.4.6-2.2.6s-1.1-.4-2.2-.4-1.4.4-2.2.4c-1 0-1.7-.8-2.5-1.7C6 18 5.4 14.7 7 12.6c.8-1 2-1.6 3-1.6s1.7.6 2.6.6 1.4-.6 2.6-.6c.5 0 1.9.1 2.8 1.5-2.5 1.5-2 4.9.2 5.9z"/></svg>
+<strong>Pay</strong>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+</div>
+<div class="pay-err" id="pay-err"></div>
+<p class="pay-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Encrypted payment · no card data passes through the site</p>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="wrap foot">
+<div>
+<a aria-label='Swiss NCC' class='logo' href='/'><img src="logo.webp?v=5" alt="Swiss NCC"></a>
+<p class="f-about">Professional passenger transport based in Zurich, across Switzerland and Europe. Over ten years of experience at the service of your journey.</p>
+</div>
+<div>
+<h4>Pages</h4>
+<ul>
+<li><a href='/'>Home</a></li>
+<li><a href='/servizi'>Services</a></li>
+<li><a href='/#flotta'>Fleet</a></li>
+<li><a href='/chi-siamo'>About us</a></li>
+<li><a href='/team'>Team</a></li>
+<li><a href='/contatti'>Contact</a></li>
+<li><a href='/pagamento'>Pay online</a></li>
+<li><a href='/termini'>Terms and conditions</a></li>
+<li><a href='/zurich-airport-chauffeur-service'>Zurich Airport Chauffeur</a></li>
+<li><a href='/zurich-chauffeur-service'>Zurich Chauffeur Service</a></li>
+<li><a href='/lugano-chauffeur-service'>Lugano Chauffeur Service</a></li>
+</ul>
+</div>
+<div>
+<h4>Contact</h4>
+<div class="fct"><b>Tel.</b><a href="tel:+41767565725">+41 76 756 57 25</a></div>
+<div class="fct"><b>Email</b><a href="mailto:info@swissncc.ch">info@swissncc.ch</a></div>
+<div class="fct"><b>Location</b><span>Zurich, Switzerland</span></div>
+</div>
+</div>
+<div class="copy">© 2026 Swiss NCC · Business Comfort Ciumau · UID CHE-388.957.335 · All rights reserved</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  if (burger && menu) burger.addEventListener('click', function () { menu.classList.toggle('show'); burger.classList.toggle('open'); });
+
+  var WA = '41767565725';
+  var CHECKOUT_API = '/.netlify/functions/checkout';
+
+  /* mostra banner successo dopo ritorno da Stripe */
+  if (new URLSearchParams(location.search).get('paid') === '1') {
+    document.getElementById('pay-success').classList.add('show');
+    window.scrollTo(0, 0);
+    /* conversione Google Ads: prenotazione pagata (valore = importo salvato prima del redirect) */
+    try {
+      var gv = parseFloat(sessionStorage.getItem('sncc_amt')) || 1;
+      var gt = sessionStorage.getItem('sncc_tx') || String(Date.now());
+      if (!sessionStorage.getItem('sncc_conv_' + gt) && typeof gtag === 'function') {
+        gtag('event', 'conversion', { 'send_to': 'AW-17928156143/6id2CNznte4cEO_n5-RC', 'value': gv, 'currency': 'CHF', 'transaction_id': gt });
+        sessionStorage.setItem('sncc_conv_' + gt, '1');
+      }
+    } catch (e) {}
+  }
+
+  /* --- carta / apple / google pay --- */
+  var btn = document.getElementById('btn-card');
+  var errEl = document.getElementById('pay-err');
+  btn.addEventListener('click', function () {
+    errEl.style.display = 'none';
+    var amt = parseFloat(document.getElementById('pay-amount').value.replace(',', '.'));
+    if (!amt || amt < 5) { errEl.textContent = 'Inserisci un importo valido (minimo CHF 5).'; errEl.style.display = 'block'; return; }
+    var ref = document.getElementById('pay-ref').value.trim();
+    btn.disabled = true; btn.textContent = 'Attendere…';
+    fetch(CHECKOUT_API, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount: Math.round(amt * 100), reference: ref })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j.url) { try { sessionStorage.setItem('sncc_amt', String(amt)); sessionStorage.setItem('sncc_tx', 'pay-' + Date.now()); } catch (e) {} window.location = res.j.url; }
+        else { throw new Error(res.j && res.j.detail ? res.j.detail : 'Errore'); }
+      })
+      .catch(function (e) {
+        btn.disabled = false; btn.textContent = 'Paga ora in sicurezza';
+        errEl.textContent = 'Pagamento non disponibile al momento: ' + e.message + '. Scrivici su WhatsApp.';
+        errEl.style.display = 'block';
+      });
+  });
+
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('ib-copy');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var iban = document.getElementById('iban-val').textContent.trim();
+    function done() { var t = b.textContent; b.textContent = b.dataset.ok || 'Copiato ✓'; setTimeout(function () { b.textContent = t; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(iban).then(done).catch(function () {});
+    }
+  });
+})();
+</script>
+<script src="i18n.js?v=38"></script>
+</body>
+</html>

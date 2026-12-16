@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>document.documentElement.className+=' i18n-pending'</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -15,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=64">
+<link rel="stylesheet" href="/styles.css?v=65">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "serviceType": "Chauffeur service", "name": "Zurich Chauffeur Service \u2014 Private Driver & Limousine", "areaServed": "Zurich", "url": "https://swissncc.ch/zurich-chauffeur-service", "provider": {"@type": "LocalBusiness", "name": "Swiss NCC", "telephone": "+41 76 756 57 25", "email": "info@swissncc.ch", "url": "https://swissncc.ch", "address": {"@type": "PostalAddress", "addressLocality": "Zurich", "addressCountry": "CH"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a chauffeur service in Zurich cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every ride has a fixed price agreed in advance \u2014 no meter, no surprises. Book online or send us a WhatsApp message and we confirm the exact price for your route within minutes."}}, {"@type": "Question", "name": "Where does my private driver pick me up in Zurich?", "acceptedAnswer": {"@type": "Answer", "text": "Wherever you prefer: hotel, home, office or restaurant. Our service is door-to-door, and your chauffeur waits for you at the agreed address."}}, {"@type": "Question", "name": "Can I book a chauffeur in Zurich by the hour?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our hourly chauffeur service in Zurich is ideal for business meetings, shopping or sightseeing: you decide the schedule and the stops, your driver takes care of the rest."}}]}</script>
 <!-- Google tag (gtag.js) - Google Ads -->
@@ -31,19 +30,19 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <header>
 <div class="wrap nav">
-<a aria-label='Swiss NCC' class='logo' href='/'><img src="logo.webp?v=5" alt="Swiss NCC"></a>
+<a aria-label='Swiss NCC' class='logo' href='/'><img src="/logo.webp?v=5" alt="Swiss NCC"></a>
 <ul class="menu" id="menu">
-<li><a href='/'>Home</a></li>
-<li><a href='/servizi'>Servizi</a></li>
-<li><a href='/#flotta'>Flotta</a></li>
-<li><a href='/chi-siamo'>Chi siamo</a></li>
-<li><a href='/team'>Team</a></li>
-<li><a href='/contatti'>Contatti</a></li>
-<li class="menu-cta"><a href='/#qbform'>Prenota</a></li><li class="menu-lang"><select class="lang-sel" aria-label="Lingua"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="ru">Русский</option></select></li></ul>
+<li><a class="active" href='/transfers/'>Transfers</a></li>
+<li><a href='/tours/'>Day Tours</a></li>
+<li><a href='/hourly-hire'>Hourly Hire</a></li>
+<li><a href='/#flotta'>Fleet</a></li>
+<li><a href='/about'>About</a></li>
+<li><a href='/contact'>Contact</a></li>
+<li class="menu-cta"><a href='/prenota'>Book now</a></li></ul>
 <div class="nav-right">
-<select class="lang-sel" aria-label="Lingua"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option><option value="ru">RU</option></select>
+<a class="btn btn-primary nav-book" href="/prenota">Book now</a>
 <div class="socials"><a class="soc" href="https://www.tiktok.com/@swissncc" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" fill="currentColor"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a><a class="soc" href="https://www.facebook.com/profile.php?id=61568146164208" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 320 512" fill="currentColor"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a><a class="soc" href="https://www.instagram.com/swissncczurich/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" fill="currentColor"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></div>
-<button class="burger" id="burger" aria-label="Apri menu"><span></span><span></span><span></span></button>
+<button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div>
 </div>
 </header>
@@ -145,7 +144,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p>Book in a few steps: we reply the same day with a fixed, transparent price.</p>
 <div class="btns">
 <a class="btn btn-gold" href="/prenota?from=Zurich">Book now</a>
-<a class="btn btn-ghost" href="/contatti">Contact us</a>
+<a class="btn btn-ghost" href="/contact">Contact us</a>
 </div>
 </div>
 
@@ -153,38 +152,51 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <footer>
 <div class="wrap foot">
 <div>
-<a aria-label='Swiss NCC' class='logo' href='/'><img src="logo.webp?v=5" alt="Swiss NCC"></a>
-<p class="f-about">Trasporto passeggeri professionale con base a Zurigo, in tutta la Svizzera e in Europa. Oltre dieci anni di esperienza al servizio del tuo viaggio.</p>
+<a aria-label='Swiss NCC' class='logo' href='/'><img src="/logo.webp?v=5" alt="Swiss NCC"></a>
+<p class="f-about">Professional passenger transport based in Zurich, across Switzerland and Europe. Over ten years of experience serving your journey.</p>
 </div>
 <div>
-<h4>Pagine</h4>
+<h4>Services</h4>
 <ul>
-<li><a href='/'>Home</a></li>
-<li><a href='/servizi'>Servizi</a></li>
-<li><a href='/#flotta'>Flotta</a></li>
-<li><a href='/chi-siamo'>Chi siamo</a></li>
-<li><a href='/team'>Team</a></li>
-<li><a href='/contatti'>Contatti</a></li>
-<li><a href='/pagamento'>Paga online</a></li>
-<li><a href='/termini'>Termini e condizioni</a></li>
-<li><a href='/zurich-airport-chauffeur-service'>Zurich Airport Chauffeur</a></li>
-<li><a href='/zurich-chauffeur-service'>Zurich Chauffeur Service</a></li>
-<li><a href='/lugano-chauffeur-service'>Lugano Chauffeur Service</a></li>
+<li><a href='/transfers/'>Private transfers</a></li>
+<li><a href='/tours/'>Private day tours</a></li>
+<li><a href='/hourly-hire'>Hourly hire</a></li>
+<li><a href='/#flotta'>Fleet</a></li>
+<li><a href='/zurich-airport-chauffeur-service'>Zurich Airport chauffeur</a></li>
+<li><a href='/zurich-chauffeur-service'>Zurich chauffeur service</a></li>
+<li><a href='/lugano-chauffeur-service'>Lugano chauffeur service</a></li>
 </ul>
 </div>
 <div>
-<h4>Contatti</h4>
+<h4>Day tours from</h4>
+<ul>
+<li><a href='/tours/zurich/'>Zurich</a></li>
+<li><a href='/tours/basel/'>Basel</a></li>
+<li><a href='/tours/lucerne/'>Lucerne</a></li>
+<li><a href='/tours/milan/'>Milan</a></li>
+<li><a href='/tours/como/'>Como</a></li>
+<li><a href='/tours/lugano/'>Lugano</a></li>
+</ul>
+</div>
+<div>
+<h4>Contact</h4>
 <div class="fct"><b>Tel.</b><a href="tel:+41767565725">+41 76 756 57 25</a></div>
 <div class="fct"><b>Email</b><a href="mailto:info@swissncc.ch">info@swissncc.ch</a></div>
-<div class="fct"><b>Sede</b><span>Zurigo, Svizzera</span></div>
+<div class="fct"><b>Location</b><span>Zurich, Switzerland</span></div>
+<ul class="f-links">
+<li><a href='/about'>About us</a></li>
+<li><a href='/team'>Team</a></li>
+<li><a href='/pagamento'>Pay online</a></li>
+<li><a href='/terms'>Terms and conditions</a></li>
+</ul>
 </div>
 </div>
-<div class="copy">© 2026 Swiss NCC · Business Comfort Ciumau · UID CHE-388.957.335 · Tutti i diritti riservati</div>
+<div class="copy">© 2026 Swiss NCC · Business Comfort Ciumau · UID CHE-388.957.335 · All rights reserved</div>
 </footer>
 
-<a class="wa" href="https://wa.me/41767565725" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a>
+<a class="wa" href="https://wa.me/41767565725" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a>
 
-<script src="script.js?v=23"></script>
-<script src="i18n.js?v=37"></script>
+<script src="/script.js?v=24"></script>
+<script src="/i18n.js?v=38"></script>
 </body>
 </html>
