@@ -726,7 +726,7 @@ document.querySelectorAll('.lang-dd').forEach(function(dd){
   dd.querySelector('.lang-dd-btn').addEventListener('click',function(e){e.stopPropagation();var open=dd.classList.contains('open');document.querySelectorAll('.lang-dd').forEach(function(o){o.classList.remove('open');});if(!open)dd.classList.add('open');});
 });
 document.addEventListener('click',function(e){document.querySelectorAll('.lang-dd').forEach(function(dd){if(!dd.contains(e.target))dd.classList.remove('open');});});
-let saved='en';try{saved=localStorage.getItem('jf_lang')||'en';}catch(e){}
+let saved='en';try{saved=localStorage.getItem('jf_lang')||'en';}catch(e){}try{var ql=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();if(/^(it|de|en|fr|es|ru|zh|ja|ar)$/.test(ql))saved=ql;}catch(e){}
 applyLang(saved);
 const b=document.getElementById('burger'),n=document.getElementById('navlinks');
 if(b)b.addEventListener('click',()=>n.classList.toggle('open'));

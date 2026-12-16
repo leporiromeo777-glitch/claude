@@ -1,3 +1,13 @@
 [build]
   publish = "."
   command = ""
+
+[[redirects]]
+  from = "/flughafen/transfer"
+  to = "/airport-transfer-zurich.html?lang=de"
+  status = 301
+
+[[redirects]]
+  from = "/davos/transfer"
+  to = "/zurich-airport-to-davos.html?lang=de"
+  status = 301
