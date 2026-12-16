@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /pagamento
+
+Sitemap: https://swissncc.ch/sitemap.xml

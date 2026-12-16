@@ -1,0 +1,194 @@
+{
+ "updated": "2026-12-15",
+ "pricing": {
+  "enabled": true,
+  "base": 0,
+  "vehicles": {
+   "Standard Sedan": {
+    "km": 2.3,
+    "hour": 85,
+    "min": 70
+   },
+   "MPV": {
+    "km": 2.55,
+    "hour": 90,
+    "min": 75
+   },
+   "Standard Van": {
+    "km": 3.15,
+    "hour": 95,
+    "min": 85
+   },
+   "Business Sedan": {
+    "km": 3.2,
+    "hour": 90,
+    "min": 90
+   },
+   "Business Van": {
+    "km": 3.6,
+    "hour": 110,
+    "min": 100
+   },
+   "First Class": {
+    "km": 5.5,
+    "hour": 150,
+    "min": 150
+   },
+   "Sprinter": {
+    "km": 5.5,
+    "hour": 140,
+    "min": 160
+   }
+  }
+ },
+ "fleet": [
+  {
+   "id": "sedan",
+   "name": "Standard Sedan",
+   "model": "VW Passat",
+   "cat": "standard",
+   "img": "car-tesla.webp?v=5",
+   "alt": "Standard Sedan — berlina nera",
+   "pax": "3 passeggeri",
+   "bags": "3 bagagli",
+   "active": true,
+   "price": null,
+   "discount": 0
+  },
+  {
+   "id": "mpv",
+   "name": "MPV",
+   "model": "VW Touran",
+   "cat": "standard",
+   "img": "car-touran.webp?v=1",
+   "alt": "MPV — Volkswagen Touran nero",
+   "pax": "4 passeggeri",
+   "bags": "4 bagagli",
+   "active": true,
+   "price": null,
+   "discount": 0
+  },
+  {
+   "id": "van-std",
+   "name": "Standard Van",
+   "model": "Volkswagen",
+   "cat": "standard",
+   "img": "car-multivan.webp?v=5",
+   "alt": "Standard Van — van nero",
+   "pax": "7 passeggeri",
+   "bags": "7 bagagli",
+   "active": true,
+   "price": null,
+   "discount": 0
+  },
+  {
+   "id": "e-class",
+   "name": "Business Sedan",
+   "model": "Mercedes Classe E",
+   "cat": "business",
+   "img": "car-e-class.webp?v=5",
+   "alt": "Business Sedan — Mercedes-Benz Classe E",
+   "pax": "2 passeggeri",
+   "bags": "2 bagagli",
+   "active": true,
+   "price": null,
+   "discount": 0
+  },
+  {
+   "id": "v-class",
+   "name": "Business Van",
+   "model": "Mercedes Classe V",
+   "cat": "business",
+   "img": "car-v-class.webp?v=5",
+   "alt": "Business Van — Mercedes-Benz Classe V",
+   "pax": "6 passeggeri",
+   "bags": "6 bagagli",
+   "active": true,
+   "price": null,
+   "discount": 0
+  },
+  {
+   "id": "s-class",
+   "name": "First Class",
+   "model": "Mercedes Classe S",
+   "cat": "first",
+   "img": "car-s-class.webp?v=5",
+   "alt": "First Class — Mercedes-Benz Classe S",
+   "pax": "2 passeggeri",
+   "bags": "2 bagagli",
+   "active": true,
+   "price": null,
+   "discount": 0
+  },
+  {
+   "id": "sprinter",
+   "name": "Sprinter",
+   "model": "Mercedes Sprinter",
+   "cat": "van",
+   "img": "car-sprinter.webp?v=5",
+   "alt": "Sprinter — Mercedes Sprinter",
+   "pax": "12 passeggeri",
+   "bags": "12 bagagli",
+   "active": true,
+   "price": null,
+   "discount": 0
+  }
+ ],
+ "daytrips": [
+  {
+   "to": "Lucerna",
+   "price": 550,
+   "discount": 0
+  },
+  {
+   "to": "Monte Pilatus",
+   "price": 690,
+   "discount": 0
+  },
+  {
+   "to": "Monte Rigi",
+   "price": 690,
+   "discount": 0
+  },
+  {
+   "to": "Monte Titlis",
+   "price": 690,
+   "discount": 0
+  },
+  {
+   "to": "Grindelwald",
+   "price": 850,
+   "discount": 0
+  },
+  {
+   "to": "Berna",
+   "price": 790,
+   "discount": 0
+  },
+  {
+   "to": "Basilea",
+   "price": 690,
+   "discount": 0
+  },
+  {
+   "to": "Cascate del Reno",
+   "price": 450,
+   "discount": 0
+  },
+  {
+   "to": "Stein am Rhein",
+   "price": 690,
+   "discount": 0
+  },
+  {
+   "to": "Appenzell",
+   "price": 890,
+   "discount": 0
+  },
+  {
+   "to": "Vaduz",
+   "price": 790,
+   "discount": 0
+  }
+ ]
+}
