@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fino all'alba</title>
+<meta name="claude:search" content="Gioco incrementale in italiano ambientato in un faro. Si muove il fascio di luce per bruciare le ombre che salgono dal mare e scortare le navi, poi si spende la luce raccolta in una mappa di stelle, in un villaggio e in perle permanenti. Notti brevi, mostri marini, guadagni anche a gioco chiuso e un finale. Genere: idle, clicker, incremental game con albero di abilità e prestigio, simile a Nodebuster.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0f2b34">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,500;0,700;0,800;1,500&family=Limelight&display=swap">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<div id="terra">
+  <header>
+    <div class="conto" title="Luce: accende le stelle e costruisce le case"><i class="g-luce"></i><b id="h-luce">0</b><small id="h-sec"></small></div>
+    <div class="conto" id="h-perle-box" hidden title="Perle: potenziamenti che non si perdono mai"><i class="g-perla"></i><b id="h-perle">0</b></div>
+  </header>
+  <main>
+    <section id="v-porto" class="vista">
+      <canvas id="porto" aria-hidden="true"></canvas>
+      <div class="colonna">
+        <h1>Fino all'alba</h1>
+        <p id="p-frase"></p>
+        <div id="mari" class="foglio"></div>
+        <div id="villaggio" class="foglio" hidden></div>
+      </div>
+    </section>
+    <section id="v-cielo" class="vista" hidden>
+      <div id="cielo"><svg id="mappa" role="group" aria-label="Mappa delle stelle"></svg></div>
+      <div id="scheda" class="foglio" aria-live="polite"></div>
+      <div id="zoom"><button data-z="1.25" aria-label="Ingrandisci">+</button><button data-z="0.8" aria-label="Riduci">−</button></div>
+    </section>
+    <section id="v-fondale" class="vista scorre" hidden></section>
+    <section id="v-diario" class="vista scorre" hidden></section>
+  </main>
+  <footer>
+    <nav id="nav">
+      <button data-v="porto">Porto</button><button data-v="cielo">Stelle</button><button data-v="fondale" hidden>Fondale</button><button data-v="diario">Diario</button>
+    </nav>
+    <button id="accendi" class="forte">Accendi il faro</button>
+  </footer>
+</div>
+
+<div id="notte" hidden>
+  <canvas id="mare"></canvas>
+  <div id="hud">
+    <div class="riga"><button id="pausa" aria-label="Pausa"><span></span><span></span></button>
+      <div class="barre"><div class="barra olio"><i id="b-olio"></i><em id="t-olio"></em></div><div class="barra buio"><i id="b-buio"></i><em id="t-buio"></em></div></div>
+      <div class="conto"><i class="g-luce"></i><b id="n-luce">0</b></div></div>
+    <div id="fila"></div>
+  </div>
+  <div id="annuncio" aria-live="polite"></div>
+  <button id="concentra" hidden>Concentra</button>
+</div>
+<div id="velo" hidden><div id="foglio" class="foglio" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="avvisi" aria-live="polite"></div>
+<script src="js/dati.js"></script>
+<script src="js/motore.js"></script>
+<script src="js/disegno.js"></script>
+<script src="js/suono.js"></script>
+<script src="js/salva.js"></script>
+<script src="js/gioco.js"></script>
+</body>
+</html>
