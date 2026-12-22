@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Aspiratutto</title>
-<meta name="claude:search" content="Gioco incrementale in prima persona, in italiano e in 3D cartonesco. Con l'aspirapolvere della nonna si risucchiano oggetti con gli occhi, dalle briciole del salotto alle auto, ai grattacieli e ai pianeti. Si svuota il sacco, si comprano potenziamenti e robottini, si affrontano sette capi e si completa un album di figurine. Genere: idle, incremental, clicker con prestigio, in stile Katamari e simulatori di pulizie.">
+<meta name="claude:search" content="Gioco incrementale in prima persona, in italiano e in 3D cartonesco. Si comincia raccogliendo briciole a mano, poi scopa, aspirabriciole, aspirapolvere della nonna, tornado in bottiglia e buco nero tascabile. Centinaia di oggetti ammucchiati e con gli occhi, dal salotto ai pianeti: ogni zona si svuota davvero al 100%, poi arriva il capo. Potenziamenti, topolini, robottini, album di figurine e biscotti. Genere: idle, incremental, clicker con prestigio, in stile Katamari e simulatori di pulizie.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="artifact-thumbnail" href="thumb.png">
 <meta name="theme-color" content="#e8432e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&display=swap">
@@ -18,23 +19,23 @@
     <div id="pulizia"><span id="h-zona"></span><div class="barra"><i id="b-pul"></i></div></div>
     <button id="menu" aria-label="Apri il quaderno">Quaderno</button>
   </div>
-  <div id="mirino"></div><div id="nota"></div><div id="scritte"></div>
+  <div id="rapidi"></div><div id="mirino"></div><div id="presa" hidden><i></i></div><div id="raffica"></div><div id="nota"></div><div id="scritte"></div>
   <div id="freccia" hidden><svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3 36 24H26V37H14V24H4Z"/></svg><span>Trita</span></div>
-  <div id="basso"><div id="sacco"><span id="t-sacco">Sacco</span><div class="barra"><i id="b-sacco"></i></div></div><button id="turbo" hidden><i id="b-turbo"></i><span>Turbo</span></button></div>
-  <button id="aspira" hidden>Aspira</button><div id="leva" hidden><i></i></div>
-  <div id="fumetto" hidden><b>Nonna Pina</b><p></p></div>
+  <div id="basso"><div id="sacco"><span id="t-sacco">Tasche</span><div class="barra"><i id="b-sacco"></i></div></div><button id="salta" hidden>Salta</button><button id="turbo" hidden><i id="b-turbo"></i><span>Turbo</span></button></div>
+  <button id="aspira" hidden>Prendi</button><div id="leva" hidden><i></i></div>
+  <div id="cartello" hidden></div><div id="fumetto" hidden><b>Nonna Pina</b><p></p></div>
 </div>
 <div id="titolo">
-  <div class="scritta"><h1>Aspiratutto</h1><p>Nonna Pina ha perso l’anello di nozze. Tu hai un aspirapolvere, e nessun senso della misura.</p><button id="via" class="tasto">Accendi l’aspirapolvere</button><p class="comandi" id="comandi"></p></div>
+  <div class="scritta"><h1>Aspiratutto</h1><p>Nonna Pina ha perso l’anello di nozze. Tu hai due mani, un mucchio di roba da spostare e nessun senso della misura.</p><button id="via" class="tasto" disabled>Carico i modelli…</button><p class="comandi" id="comandi"></p></div>
 </div>
 <div id="quaderno" hidden role="dialog" aria-modal="true" aria-label="Quaderno">
-  <div class="testata"><nav id="schede"><button data-s="negozio">Negozio</button><button data-s="mappa">Mappa</button><button data-s="album">Album</button><button data-s="biscotti">Biscotti</button><button data-s="opzioni">Opzioni</button></nav><div class="tasca"><i class="mon"></i><b id="q-mon">0</b><i class="bis" id="q-bi"></i><b id="q-bis">0</b></div></div>
+  <div class="testata"><nav id="schede"><button data-s="attrezzi">Attrezzi</button><button data-s="negozio">Negozio</button><button data-s="mappa">Mappa</button><button data-s="album">Album</button><button data-s="biscotti">Biscotti</button><button data-s="opzioni">Opzioni</button></nav><div class="tasca"><i class="mon"></i><b id="q-mon">0</b><i class="bis" id="q-bi"></i><b id="q-bis">0</b></div></div>
   <div id="pagina"></div>
-  <button id="torna" class="tasto">Torna ad aspirare</button>
+  <button id="torna" class="tasto">Torna a pulire</button>
 </div>
 <div id="velo" hidden><div id="foglio" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div id="avvisi" aria-live="polite"></div>
 <script src="js/three.min.js"></script>
-<script src="js/dati.js"></script><script src="js/motore.js"></script><script src="js/modelli.js"></script><script src="js/scena.js"></script><script src="js/suono.js"></script><script src="js/salva.js"></script><script src="js/gioco.js"></script>
+<script src="js/dati.js"></script><script src="js/motore.js"></script><script src="js/modelli3d.js"></script><script src="js/materiali.js"></script><script src="js/scena.js"></script><script src="js/suono.js"></script><script src="js/salva.js"></script><script src="js/gioco.js"></script>
 </body>
 </html>
