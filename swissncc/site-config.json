@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-21",
  "pricing": {
   "enabled": true,
   "base": 0,
   "vehicles": {
    "Standard Sedan": {
-    "km": 2.3,
+    "km": 2.4,
     "hour": 85,
     "min": 70
    },
    "MPV": {
-    "km": 2.55,
+    "km": 2.6,
     "hour": 90,
     "min": 75
    },
    "Standard Van": {
-    "km": 3.15,
+    "km": 3.2,
     "hour": 95,
     "min": 85
    },

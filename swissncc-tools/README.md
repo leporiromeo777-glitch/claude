@@ -14,6 +14,7 @@ python3 build_seo.py         # sitemap.xml e _redirects
 - `common.py`: head, menu, footer, FAQ e icone condivisi.
 - `tours_data.py`: testi e itinerari dei tour (le chiavi `key` sono i nomi in `site-config.json`).
 - `source/`: pagine di partenza già tradotte in inglese (servizi.html e le pagine in `pages/`).
+- `../swissncc/track.html` (tracciamento corsa) e `googlea31b82fc00ad1cdc.html` (verifica Google) si modificano a mano.
 - `translate-html.mjs`, `extract-dict.mjs`, `attrs-en.py`, `dict-it-en.json`: traduzione IT→EN usata una volta.
 
 I prezzi dei tour si leggono da `site-config.json` (daytrips: `price` = 1–3 persone, `price47` = 4–7 persone),
